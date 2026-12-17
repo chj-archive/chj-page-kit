@@ -1,4 +1,4 @@
-/* CHJ Page Kit — shared archive styles, extracted from Blogger template. */
+/* CHJ Page Kit — shared archive styles, v1.1.0. */
 :root{
   --chj-page-bg:#f6f8fb;
   --chj-page-panel:rgba(255,255,255,.92);
@@ -133,18 +133,10 @@
   }
 }
 
-@media (max-width: 480px){
-  .post-body .chj-gallery-page .chj-grid,
-  .post-body .chj-photo-page .chj-grid{
-    grid-template-columns:1fr;
-    gap:10px;
-    padding:10px;
-  }
-}
     
     
  .post-body .chj-shell,
- .post-body .chj-quote-page { color:var(--chj-page-text); width:min(100%, 1380px); margin:0 auto; padding:16px 0 48px; font-family:Pretendard," Noto Sans KR" ," Apple SD Gothic Neo" ,sans-serif; } 
+ .post-body .chj-quote-page { color:var(--chj-page-text); width:min(100%, 1380px); margin:0 auto; padding:16px 0 48px; font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo",sans-serif; } 
  .post-body .chj-shell * { box-sizing:border-box; } 
 .post-body .chj-page-root { width:min(100%, 1440px); max-width:none; margin:0 auto; padding-inline:32px; } 
 .post-body .chj-hero{
@@ -270,7 +262,7 @@
  .post-body .chj-select { width:100%; min-height:46px; border:1px solid var(--chj-page-line); border-radius:14px; background:rgba(255,255,255,.03); color:var(--chj-page-text); padding:11px 12px; outline:none; transition:border-color .18s ease, background .18s ease, transform .18s ease; } 
  .post-body .chj-input:focus,
  .post-body .chj-select:focus { border-color:rgba(125,211,252,.45); background:rgba(255,255,255,.06); transform:translateY(-1px); } 
- .post-body .chj-input::placeholder { color:rgba(255,255,255,.38); } 
+ .post-body .chj-input::placeholder { color:var(--chj-page-muted); opacity:1; } 
  .post-body .chj-check,
  .post-body .chj-label { display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:0 12px; border:1px solid var(--chj-page-line); border-radius:999px; color:var(--chj-page-muted); background:rgba(255,255,255,.02); font-size:12px; } 
  .post-body .chj-count { margin-left:auto; font-size:12px; color:var(--chj-page-muted); } 
@@ -306,7 +298,7 @@
  .post-body .chj-modal { position:fixed; inset:0; display:none; z-index:9999; } 
  .post-body .chj-modal.is-open { display:block; } 
  .post-body .chj-modal-bg { position:absolute; inset:0; background:rgba(0,0,0,.72); backdrop-filter:blur(8px); } 
- .post-body .chj-modal-panel { position:relative; width:min(1040px, calc(100vw - 24px)); max-height:calc(100vh - 36px); overflow:auto; margin:18px auto; border:1px solid rgba(255,255,255,.12); border-radius:24px; background:var(--chj-page-panel-strong); box-shadow:0 28px 100px rgba(0,0,0,.58); } 
+ .post-body .chj-modal-panel { position:relative; width:min(1040px, calc(100vw - 24px)); max-height:calc(100vh - 36px); max-height:calc(100dvh - 36px); overflow:auto; margin:18px auto; border:1px solid rgba(255,255,255,.12); border-radius:24px; background:var(--chj-page-panel-strong); box-shadow:0 28px 100px rgba(0,0,0,.58); } 
  .post-body .chj-modal-close { position:absolute; top:12px; right:12px; z-index:4; width:40px; height:40px; border:1px solid var(--chj-page-line); border-radius:14px; background:var(--chj-page-panel); color:var(--chj-page-text); cursor:pointer; } 
  .post-body .chj-modal-media { position:relative; background:var(--chj-page-soft); aspect-ratio:16 / 9; } 
  .post-body .chj-modal-media img,
@@ -340,3 +332,20 @@
  .post-body .chj-modal-panel { width:min(100vw - 12px, 100%); } 
  .post-body .chj-title { font-size:26px; } 
  }
+
+/* Keyboard access, without changing the normal pointer layout. */
+.post-body :is(.chj-input,.chj-select,.chj-chip,.chj-view-switch button,.chj-more-btn,.chj-modal-close,.chj-action,.chj-tab,.chj-modal-actions a):focus-visible{
+  outline:2px solid var(--chj-page-accent);
+  outline-offset:3px;
+}
+@media (prefers-reduced-motion: reduce){
+  .post-body :is(.chj-input,.chj-select,.chj-chip,.chj-view-switch button,.chj-card,.chj-thumb img){
+    transition:none;
+    animation:none;
+  }
+  .post-body :is(.chj-chip,.chj-view-switch button,.chj-card):hover,
+  .post-body .chj-card:hover .chj-thumb img,
+  .post-body :is(.chj-input,.chj-select):focus{
+    transform:none;
+  }
+}
