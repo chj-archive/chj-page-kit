@@ -1,0 +1,14 @@
+/* CHJ Page Kit — Blogger static-page layout adapter. */
+.mainB:has(.chj-modern-page) { width:100%; max-width:none !important; } 
+.blogP:has(.chj-modern-page) .brdCmb,
+.blogP:has(.chj-modern-page) .pTtl.itm{
+  display:none !important;
+}
+.blogP:has(.chj-modern-page) .pHdr,
+.blogP:has(.chj-modern-page) .pEnt { margin-top:0 !important; padding-top:0 !important; } 
+
+@media screen and (min-width: 640px){
+ .mainB:has(.chj-modern-page) .secIn { width:100% !important; max-width:none !important; padding-left:0 !important; padding-right:0 !important; } 
+ .mainR:has(.chj-modern-page) { width:100% !important; max-width:none !important; } 
+ .mainR:has(.chj-modern-page) .mainC.secIn { width:100% !important; max-width:none !important; } 
+ }
